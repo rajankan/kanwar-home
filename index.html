@@ -33,7 +33,14 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(
 var f=document.getElementById('f'),sp=document.getElementById('splash');
 document.getElementById('open').href=APP;
 var ready=false;
-window.addEventListener('message',function(e){if(e.data==='kh-ready'&&!ready){ready=true;sp.style.opacity=0;setTimeout(function(){sp.style.display='none'},400)}});
+function tell(w,m){try{w.postMessage(m,'*');for(var i=0;i<w.frames.length;i++)tell(w.frames[i],m)}catch(e){}}
+window.addEventListener('message',function(e){
+  if(e.data==='kh-ready'){if(!ready){ready=true;sp.style.opacity=0;setTimeout(function(){sp.style.display='none'},400)}tell(f.contentWindow,'kh-shell')}
+  else if(e.data==='kh-push'){history.pushState({kh:1},'')}
+  else if(e.data==='kh-pop'){history.back()}
+});
+// Phone Back button: step back inside the app; exits only from the first screen.
+window.addEventListener('popstate',function(){tell(f.contentWindow,'kh-back')});
 // If Google sign-in can't reach the inside view (browser blocks it), open the app directly instead.
 setTimeout(function(){if(!ready){document.getElementById('msg').textContent='Opening…';location.replace(APP)}},9000);
 f.src=APP;
