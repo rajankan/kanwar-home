@@ -32,8 +32,10 @@ var APP='https://script.google.com/macros/s/AKfycbyqfVfhiLAS1JH8QOGz6HB_2MIPFC4j
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
 var f=document.getElementById('f'),sp=document.getElementById('splash');
 document.getElementById('open').href=APP;
-f.onload=function(){sp.style.opacity=0;setTimeout(function(){sp.style.display='none'},400)};
-setTimeout(function(){if(sp.style.display!=='none'){document.getElementById('msg').textContent='Taking long? If Google asks you to sign in, open it once in the browser.';document.getElementById('open').style.display='inline-block'}},12000);
+var ready=false;
+window.addEventListener('message',function(e){if(e.data==='kh-ready'&&!ready){ready=true;sp.style.opacity=0;setTimeout(function(){sp.style.display='none'},400)}});
+// If Google sign-in can't reach the inside view (browser blocks it), open the app directly instead.
+setTimeout(function(){if(!ready){document.getElementById('msg').textContent='Opening…';location.replace(APP)}},9000);
 f.src=APP;
 var deferred=null;
 function standalone(){return (window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true}
