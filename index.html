@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kanwar Home</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#23704F">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kanwar Home">
+<meta name="robots" content="noindex,nofollow">
+<style>
+html,body{margin:0;height:100%;background:#F5F3EE;overflow:hidden}
+#f{position:fixed;inset:0;width:100%;height:100%;border:0;padding-top:env(safe-area-inset-top);box-sizing:border-box;background:#F5F3EE}
+#splash{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#23704F;color:#fff;font:600 17px system-ui,sans-serif;transition:opacity .4s}
+#splash img{width:96px;height:96px;border-radius:22px}
+#splash small{opacity:.8;font-weight:400;font-size:13px;text-align:center;padding:0 30px}
+#splash a{display:none;color:#23704F;background:#fff;border-radius:12px;padding:11px 16px;text-decoration:none;font-size:14px}
+#instbar{position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:50;display:none;align-items:center;gap:10px;background:#1D2420;color:#fff;border-radius:16px;padding:12px 14px;font:500 14px system-ui,sans-serif}
+#instbar img{width:34px;height:34px;border-radius:8px}#instbar .t{flex:1}
+#instbar button{border:0;border-radius:10px;padding:9px 12px;font:700 14px system-ui,sans-serif}
+#instbar .go{background:#F0B128;color:#1D2420}#instbar .x{background:#3A433E;color:#fff}
+</style>
+</head><body>
+<iframe id="f" title="Kanwar Home" allow="clipboard-write"></iframe>
+<div id="splash"><img src="icon-192.png" alt=""><div>Kanwar Home</div><small id="msg">Opening…</small>
+<a id="open" href="#" target="_blank" rel="noopener">Open in browser to sign in</a></div>
+<script>
+var APP='https://script.google.com/macros/s/AKfycbyqfVfhiLAS1JH8QOGz6HB_2MIPFC4jTvDNVQmFzuZcfTl_aaDiwZqlnAb3YAPaPISSKA/exec';
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
+var f=document.getElementById('f'),sp=document.getElementById('splash');
+document.getElementById('open').href=APP;
+f.onload=function(){sp.style.opacity=0;setTimeout(function(){sp.style.display='none'},400)};
+setTimeout(function(){if(sp.style.display!=='none'){document.getElementById('msg').textContent='Taking long? If Google asks you to sign in, open it once in the browser.';document.getElementById('open').style.display='inline-block'}},12000);
+f.src=APP;
+var deferred=null;
+function standalone(){return (window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true}
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;bar()});
+function bar(){if(standalone()||!deferred)return;try{if(localStorage.getItem('khNoInstall'))return}catch(e){}
+  var b=document.getElementById('instbar');if(!b){b=document.createElement('div');b.id='instbar';document.body.appendChild(b)}
+  b.innerHTML='<img src="icon-192.png" alt=""><div class="t"><b>Install Kanwar Home</b> on this phone</div><button class="go" id="ig">Install</button><button class="x" id="ix">✕</button>';b.style.display='flex';
+  document.getElementById('ig').onclick=function(){b.style.display='none';deferred.prompt();deferred.userChoice.then(function(){deferred=null})};
+  document.getElementById('ix').onclick=function(){b.style.display='none';try{localStorage.setItem('khNoInstall','1')}catch(e){}}}
+window.addEventListener('appinstalled',function(){var b=document.getElementById('instbar');if(b)b.style.display='none'});
+</script>
+</body></html>
